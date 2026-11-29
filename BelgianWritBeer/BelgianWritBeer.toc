@@ -1,0 +1,19 @@
+## Interface: 16001
+## Title: BelgianWritBeer
+## Notes: Find inexpensive Craftsman's Writ turn-ins near a mailbox.
+## Version: 0.1.0
+## OptionalDeps: Auctionator, SnapPrice
+## SavedVariables: BelgianWritBeerDB
+## SavedVariablesPerCharacter: BelgianWritBeerCharacterDB
+## X-License: MIT
+## X-Website: https://github.com/carb/BelgianWritBeer
+## IconTexture: Interface\Icons\INV_Drink_05
+
+Data\Catalog.lua
+Data\Towns.lua
+Prices.lua
+Opportunities.lua
+Alerts.lua
+WoW.lua
+View.lua
+Main.lua

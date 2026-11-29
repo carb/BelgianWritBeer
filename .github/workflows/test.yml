@@ -1,0 +1,16 @@
+name: Lua tests
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y lua5.1
+      - run: find BelgianWritBeer -name '*.lua' -exec luac5.1 -p {} +
+      - run: lua5.1 tests/run.lua
+      - run: lua5.1 tests/runtime.lua
