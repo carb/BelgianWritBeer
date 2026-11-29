@@ -21,7 +21,7 @@ jobs:
     needs: test
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           persist-credentials: false
       - name: Build addon ZIP
@@ -38,6 +38,30 @@ jobs:
           path: ${{ steps.package.outputs.archive }}
           archive: false
           if-no-files-found: error
+
+      - name: Verify CurseForge game version
+        if: env.API_TOKEN != ''
+        env:
+          API_TOKEN: ${{ secrets.CURSEFORGE_API_TOKEN }}
+        run: |
+          curl --fail --silent --show-error --max-time 30 \
+            --header "X-Api-Token: $API_TOKEN" \
+            "https://wow.curseforge.com/api/game/wow/versions" > dist/game-versions.json
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+
+          metadata_file = Path("dist/curseforge.json")
+          metadata = json.loads(metadata_file.read_text())
+          versions = json.loads(Path("dist/game-versions.json").read_text())
+          forever_versions = {entry["name"]: entry["id"] for entry in versions if entry["gameVersionTypeID"] == 88568}
+          version, = metadata.pop("gameVersionNames")
+          if version not in forever_versions:
+              raise SystemExit(f"CurseForge doesn't list Forever {version}")
+          metadata["gameVersions"] = [forever_versions[version]]
+          metadata_file.write_text(json.dumps(metadata))
+          print(f"CurseForge lists Forever {version} as game version {forever_versions[version]}")
+          PY
 
       - name: Submit to CurseForge
         if: github.ref_type == 'tag' && github.event_name == 'push' && vars.CURSEFORGE_PROJECT_ID != ''
