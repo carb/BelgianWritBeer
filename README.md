@@ -4,6 +4,10 @@ Find affordable Craftsman's Writ turn-ins near mailboxes in World of Warcraft: F
 
 To install, copy the `BelgianWritBeer` addon folder into `_forever_/Interface/AddOns/` and restart WoW. Scan the Auction House with Auctionator or SnapPrice to load prices.
 
+<img width="630" height="424" alt="in-game" src="https://github.com/user-attachments/assets/bfb8b258-1f1c-43e9-a398-7c2f53c354af" />
+
+<img width="588" height="346" alt="in-chat" src="https://github.com/user-attachments/assets/ff376103-389d-4381-9adb-7b3f050fc780" />
+
 ## Contribute
 
 Run `lua5.1 tests/run.lua` and `lua5.1 tests/runtime.lua` from the repo root. GitHub Actions runs both on pull requests.
